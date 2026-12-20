@@ -228,19 +228,269 @@
       font-weight: 600;
     }
 
-    @media (max-width: 600px) {
-      body { padding: 20px; }
+
+    .card-container {
+      perspective: 1000px;
+      --minimum-card-height: 0px;
+    }
+
+    .card-inner {
+      position: relative;
+      height: max(var(--minimum-card-height), var(--content-height, 0px));
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .card-inner.is-flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      padding-bottom: 48px;
+      transform: rotateY(180deg);
+      pointer-events: none;
+    }
+
+    .is-flipped .card-front { pointer-events: none; }
+    .is-flipped .card-back { pointer-events: auto; }
+
+    .face-content { width: 100%; }
+
+    .card-face .profile-card {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .icon-button {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .icon-button svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .face-toggle {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .flip-glyph {
+      display: block;
+      font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .icon-button.face-toggle:hover {
+      background: transparent;
+      color: var(--focus);
+    }
+
+    .face-toggle::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: calc(100% + 4px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .face-toggle:hover::before, .face-toggle:focus-visible::before {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .icon-button:hover { background: var(--accent); color: #142320; }
+    .icon-button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .email-address {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      color: var(--text);
+      text-underline-offset: 3px;
+    }
+
+    .copy-email {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--secondary);
+    }
+    .copy-email:hover { background: transparent; color: var(--text); }
+    .copy-email { position: relative; }
+    .copy-email svg { width: 16px; height: 16px; }
+
+    .copy-email.copied::after {
+      content: "Copied";
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 6px);
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .check-icon, .copied .copy-icon { display: none; }
+    .copied .check-icon { display: block; }
+
+    .contact-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .card-button, .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .card-button:hover, .social-links a:hover {
+      background: var(--accent);
+      color: #142320;
+    }
+
+    .card-button:focus-visible, .social-links a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .back-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+    .bio { margin-top: 12px; line-height: 1.5; color: var(--secondary); }
+
+    .social-links, .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .card-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: transparent;
+      color: var(--secondary);
+    }
+
+
+    @media (max-width: 680px) {
+      body { padding: 16px; }
+      .theme-bar { margin-bottom: 12px; }
+      .card-container { perspective: none; }
+      .card-face { padding: 20px 20px 52px; }
       .profile-card {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 24px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
       }
       .divider { width: 100%; height: 1px; min-height: 0; }
-      .photo-frame { width: 120px; }
+      .photo-frame { width: 132px; }
+      h1 { font-size: 1.75rem; }
+      .role { font-size: 1.25rem; }
+      .label, .skills li { font-size: 1rem; }
+      .detail-group + .detail-group { margin-top: 16px; }
+
+      /* Keep text on a flat surface once the flip has finished. */
+      .card-container:not(.is-animating) .card-inner {
+        transform: none;
+        transform-style: flat;
+        transition: none;
+      }
+      .card-container:not(.is-animating) .card-face {
+        transform: none;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
+        visibility: hidden;
+      }
+      .card-container:not(.is-animating) .card-front,
+      .card-container:not(.is-animating) .is-flipped .card-back {
+        visibility: visible;
+      }
+      .card-container:not(.is-animating) .is-flipped .card-front {
+        visibility: hidden;
+      }
+      .card-container.is-animating { perspective: 1000px; }
+      .card-container.is-animating .card-inner { transition: none; }
+      .card-container.is-animating.is-turning .card-inner {
+        transition: transform 0.6s ease;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .switch-thumb { transition: none; }
+      .switch-thumb, .card-inner { transition: none; }
     }
   </style>
 </head>
@@ -263,7 +513,11 @@
         </span>
       </label>
     </div>
-    <article class="profile-card" aria-labelledby="profile-name">
+    <div class="card-container">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="face-content">
+            <article class="profile-card" aria-labelledby="profile-name">
       <div class="identity">
         <div class="photo-frame">
           <span class="initials" aria-hidden="true">RBG</span>
@@ -286,7 +540,29 @@
           </ul>
         </section>
       </div>
-    </article>
+            </article>
+            <button class="icon-button face-toggle flip-button" type="button" aria-label="About Me" data-tooltip="About Me"><span class="flip-glyph" aria-hidden="true">⟳</span></button>
+          </div>
+        </div>
+        <div class="card-face card-back" inert aria-hidden="true">
+          <div class="face-content">
+            <h2 class="back-title">About Me</h2>
+            <p class="bio">Software developer focused on building web applications.<br>
+              I work with JavaScript, Node.js, and Express.js.</p>
+            <nav class="social-links" aria-label="Social profiles">
+              <a class="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+            <div class="email-row">
+              <a class="email-address" href="mailto:bgrohith04@gmail.com">bgrohith04@gmail.com</a>
+              <button class="icon-button copy-email" type="button" aria-label="Copy email address" title="Copy email address"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></button>
+            </div>
+            <p class="contact-status" role="status"></p>
+            <button class="icon-button face-toggle back-button" type="button" aria-label="Back to profile" data-tooltip="Back to profile"><span class="flip-glyph" aria-hidden="true">↻</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
   <script>
     const root = document.documentElement;
@@ -312,6 +588,106 @@
     photo.addEventListener('load', showPhoto);
     photo.addEventListener('error', hidePhoto);
     if (photo.complete && photo.naturalWidth > 0) showPhoto();
+
+    // Replace these with your personal profile URLs and email address.
+    const contact = {
+      github: 'https://github.com/Rohith-BG',
+      linkedin: 'https://www.linkedin.com/in/rohithbg04',
+      email: 'bgrohith04@gmail.com'
+    };
+
+    const container = document.querySelector('.card-container');
+    const inner = container.querySelector('.card-inner');
+    const front = container.querySelector('.card-front');
+    const back = container.querySelector('.card-back');
+    const flipButton = container.querySelector('.flip-button');
+    const backButton = container.querySelector('.back-button');
+    const copyButton = container.querySelector('.copy-email');
+    const status = container.querySelector('.contact-status');
+
+    container.querySelector('.github-link').href = contact.github;
+    container.querySelector('.linkedin-link').href = contact.linkedin;
+    const emailLink = container.querySelector('.email-address');
+    emailLink.textContent = contact.email;
+    emailLink.href = 'mailto:' + contact.email;
+    if (!contact.email) {
+      copyButton.disabled = true;
+      status.textContent = 'Email has not been added yet.';
+    }
+
+    let flipTimer;
+    function setFlipped(flipped) {
+      if (window.matchMedia('(max-width: 680px)').matches &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.clearTimeout(flipTimer);
+        container.classList.remove('is-turning', 'is-animating');
+        container.classList.add('is-animating');
+        void inner.offsetWidth;
+        container.classList.add('is-turning');
+        void inner.offsetWidth;
+        flipTimer = window.setTimeout(() => {
+          container.classList.remove('is-turning', 'is-animating');
+        }, 650);
+      }
+      inner.classList.toggle('is-flipped', flipped);
+      front.inert = flipped;
+      back.inert = !flipped;
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+      (flipped ? backButton : flipButton).focus({ preventScroll: true });
+    }
+
+    flipButton.addEventListener('click', () => setFlipped(true));
+    backButton.addEventListener('click', () => setFlipped(false));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && inner.classList.contains('is-flipped')) {
+        setFlipped(false);
+      }
+    });
+
+    // Size both faces to their content, including at narrow widths and high zoom.
+    function sizeCard() {
+      const height = Math.max(...[front, back].map((face) => {
+        const style = getComputedStyle(face);
+        const content = face.querySelector('.face-content');
+        return content.offsetHeight + parseFloat(style.paddingTop) +
+          parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) +
+          parseFloat(style.borderBottomWidth);
+      }));
+      container.style.setProperty('--content-height', Math.ceil(height) + 'px');
+    }
+
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(sizeCard);
+      container.querySelectorAll('.face-content').forEach((content) => observer.observe(content));
+    }
+    window.addEventListener('resize', sizeCard);
+    sizeCard();
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(contact.email);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = contact.email;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          copyButton.focus();
+          if (!copied) throw new Error('Copy failed');
+        }
+        status.textContent = 'Email copied.';
+        copyButton.classList.add('copied');
+        window.setTimeout(() => copyButton.classList.remove('copied'), 1800);
+      } catch (_) {
+        status.textContent = 'Could not copy. Email: ' + contact.email;
+      }
+    });
+
   </script>
 </body>
 </html>
